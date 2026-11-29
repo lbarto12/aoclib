@@ -26,6 +26,24 @@ struct regex {
         return res;
     }
 
+    vec<vec<str>> findgroups(const str& text) const {
+        auto begin = std::sregex_iterator(text.begin(), text.end(), pattern);
+        auto end = std::sregex_iterator();
+
+        vec<vec<str>> res;
+
+        for (std::sregex_iterator i = begin; i != end; ++i) {
+            const std::smatch& match = *i;
+            vec<str> groups;
+            for (size_t g = 1; g < match.size(); ++g) {
+                groups.push_back(match[g].str());
+            }
+            res.push_back(groups);
+        }
+
+        return res;
+    }
+
     str replace(const str& text, const str& replacement) const {
         return std::regex_replace(text, pattern, replacement);
     }

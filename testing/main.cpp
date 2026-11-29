@@ -1,15 +1,17 @@
 #include <aoclib/lib.h>
 
-#include <unordered_set>
-
 using namespace aoc;
 
 int main() {
-    dict<str, int> d = {{"hello", 1}, {"world", 2}};
+    str text = "id=12, name=345 | id=6, name=78 | id=901, name=2";
 
-    std::unordered_set<vec2<int>> set;
+    regex re(R"(id=(\d+), name=(\d+))");
 
-    auto x = set.insert({10, 10});
+    vec<vec<str>> groups = re.findgroups(text);
 
-    println(set.contains({10, 2}));
+    println(groups);
+
+    for (const vec<str>& match : groups) {
+        println("id:", match[0], "name:", match[1]);
+    }
 }
