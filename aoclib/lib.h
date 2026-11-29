@@ -17,6 +17,7 @@
 
 // root level
 #include "concepts.h" // IWYU pragma: export
+#include "conv.h"     // IWYU pragma: export
 #include "debug.h"    // IWYU pragma: export
 #include "errors.h"   // IWYU pragma: export
 #include "generic.h"  // IWYU pragma: export
