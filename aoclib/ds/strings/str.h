@@ -94,6 +94,7 @@ class str : public std::string {
     inline operator long() const;
     inline operator long long() const;
     inline operator std::size_t() const;
+    inline operator vec<str>() const;
 
   public: // operators
     // slice operator

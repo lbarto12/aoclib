@@ -2,4 +2,10 @@
 
 using namespace aoc;
 
-int main() {}
+int main() {
+    str x = "hello";
+
+    vec<str> y = vec<str>(x);
+
+    println(y);
+}

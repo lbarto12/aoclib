@@ -17,4 +17,12 @@ inline str::operator long() const { return to_int<long>(); }
 inline str::operator long long() const { return to_int<long long>(); }
 inline str::operator std::size_t() const { return to_int<std::size_t>(); }
 
+inline str::operator vec<str>() const {
+    vec<str> res;
+    for (const char& i : *this) {
+        res.push_back(str(i));
+    }
+    return res;
+}
+
 } // namespace aoc
