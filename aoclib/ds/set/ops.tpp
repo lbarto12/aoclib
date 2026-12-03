@@ -1,19 +1,23 @@
 #include "set.h"
-#include <algorithm>
-#include <iterator>
 
 namespace aoc {
 
 template <typename T, typename Hash, typename Pred, typename Alloc>
 set<T, Hash, Pred, Alloc> set<T, Hash, Pred, Alloc>::intersection(const set<T, Hash, Pred, Alloc>& other) const {
     set<T, Hash, Pred, Alloc> result;
-    return std::ranges::set_intersection(*this, other, std::inserter(result, result.begin()));
+    for (const T& e : *this) {
+        if (other.contains(e)) {
+            result.insert(e);
+        }
+    }
+    return result;
 }
 
 template <typename T, typename Hash, typename Pred, typename Alloc>
 set<T, Hash, Pred, Alloc> set<T, Hash, Pred, Alloc>::set_union(const set<T, Hash, Pred, Alloc>& other) const {
-    set<T, Hash, Pred, Alloc> result;
-    return std::ranges::set_union(*this, other, std::inserter(result, result.begin()));
+    set<T, Hash, Pred, Alloc> result = *this;
+    result.insert(other.begin(), other.end());
+    return result;
 }
 
 template <Printable T, typename Hash, typename Pred, typename Alloc>

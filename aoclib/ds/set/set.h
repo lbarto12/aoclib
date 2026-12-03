@@ -8,23 +8,16 @@
 namespace aoc {
 template <typename T, typename Hash = std::hash<T>, typename Pred = std::equal_to<T>,
           typename Alloc = std::allocator<T>>
-class set : public std::unordered_set<T, Hash, Pred> {
-    using base = std::unordered_set<T, Hash, Pred, Alloc>::unordered_set;
+class set : public std::unordered_set<T, Hash, Pred, Alloc> {
+    using base = std::unordered_set<T, Hash, Pred, Alloc>;
 
   public: // b5
     using base::base;
     using base::operator=;
 
-    set() = default;
-    set(const set& s) : base(s) {}
-    set(set&& s) : base(std::move(s)) {}
-
-    set(std::initializer_list<T> init) : base(init) {}
-    template <std::input_iterator It> set(It begin, It end) : base(begin, end) {}
-
     explicit set(str init)
         requires std::same_as<T, char>
-        : base(vec<T>(init)) {}
+        : base(init.begin(), init.end()) {}
 
   public:
     // Add element to set
