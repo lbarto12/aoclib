@@ -7,6 +7,7 @@
 #include "ds/counter/Counter.h" // IWYU pragma: export
 #include "ds/deque/deque.h"     // IWYU pragma: export
 #include "ds/dict/dict.h"       // IWYU pragma: export
+#include "ds/set/set.h"         // IWYU pragma: export
 #include "ds/strings/str.h"     // IWYU pragma: export
 #include "ds/vector/vec.h"      // IWYU pragma: export
 
