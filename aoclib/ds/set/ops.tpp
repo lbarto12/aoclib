@@ -20,6 +20,11 @@ set<T, Hash, Pred, Alloc> set<T, Hash, Pred, Alloc>::set_union(const set<T, Hash
     return result;
 }
 
+template <typename T, typename Hash, typename Pred, typename Alloc>
+set<T, Hash, Pred, Alloc>::operator vec<T>() const {
+    return vec<T>(this->begin(), this->end());
+}
+
 template <Printable T, typename Hash, typename Pred, typename Alloc>
 std::ostream& operator<<(std::ostream& stream, const set<T, Hash, Pred, Alloc>& v) {
     stream << '{';

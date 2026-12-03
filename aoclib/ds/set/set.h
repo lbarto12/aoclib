@@ -36,6 +36,8 @@ class set : public std::unordered_set<T, Hash, Pred, Alloc> {
     set<T, Hash, Pred, Alloc> set_union(const set<T, Hash, Pred, Alloc>& other) const;
 
   public: // ops
+    // copy into a vec, order is unspecified: vec<int>(s) or static_cast<vec<int>>(s)
+    explicit operator vec<T>() const;
 };
 
 template <Printable T, typename Hash, typename Pred, typename Alloc>
