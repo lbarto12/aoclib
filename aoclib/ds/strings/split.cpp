@@ -3,11 +3,23 @@
 namespace aoc {
 
 // strip whitespace off both ends of the string
-str str::strip() const {
-    const auto start = find_first_not_of(WS);
+str str::strip(std::string_view chars) const {
+    const auto start = find_first_not_of(chars);
     if (start == npos) return {};
-    const auto end = find_last_not_of(WS);
+    const auto end = find_last_not_of(chars);
     return substr(start, end - start + 1);
+}
+
+str str::lstrip(std::string_view chars) const {
+    const auto start = find_first_not_of(chars);
+    if (start == npos) return {};
+    return substr(start);
+}
+
+str str::rstrip(std::string_view chars) const {
+    const auto end = find_last_not_of(chars);
+    if (end == npos) return {};
+    return substr(0, end + 1);
 }
 
 // split the string on whitespace

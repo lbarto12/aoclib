@@ -45,8 +45,14 @@ class str : public std::string {
     explicit str(bool b) : std::string(b ? "true" : "false") {} // like Python
 
   public: // extra pythonic stuff
-    // Strip whitespace off both ends of string
-    str strip() const;
+    // Strip chars off both ends of string, whitespace by default: str("--a-b--").strip("-") == "a-b"
+    str strip(std::string_view chars = WS) const;
+
+    // Strip chars off the start of string, whitespace by default: str("--a-b--").lstrip("-") == "a-b--"
+    str lstrip(std::string_view chars = WS) const;
+
+    // Strip chars off the end of string, whitespace by default: str("--a-b--").rstrip("-") == "--a-b"
+    str rstrip(std::string_view chars = WS) const;
 
     // Split string on whitespace
     vec<str> split() const;
