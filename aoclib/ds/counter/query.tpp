@@ -2,6 +2,8 @@
 
 namespace aoc {
 
+template <Hashable K> auto Counter<K>::operator[](const K& key) const -> count_type { return this->get(key); }
+
 template <Hashable K> auto Counter<K>::total() const -> count_type {
     count_type sum = 0;
     for (const auto& [k, n] : *this) sum += n;

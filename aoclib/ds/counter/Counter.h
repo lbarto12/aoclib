@@ -47,6 +47,11 @@ template <Hashable K> class Counter : public dict<K, long long> {
     Counter& subtract(const Counter& other);
 
   public: // queries
+    using base::operator[];
+
+    // count for `key` on a const Counter, 0 if missing like python
+    count_type operator[](const K& key) const;
+
     // sum of all counts
     count_type total() const;
 
