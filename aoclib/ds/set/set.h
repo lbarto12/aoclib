@@ -19,6 +19,8 @@ class set : public std::unordered_set<T, Hash, Pred, Alloc> {
         requires std::same_as<T, char>
         : base(init.begin(), init.end()) {}
 
+    explicit set(const vec<T>& v) : base(v.begin(), v.end()) {}
+
   public:
     // Add element to set
     T add(const T& e);
