@@ -25,6 +25,11 @@ class set : public std::unordered_set<T, Hash, Pred, Alloc> {
     // Add element to set
     T add(const T& e);
 
+    // Add every element of an iterable to the set: s.add_all(v)
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set& add_all(const Iterable& iter);
+
     // Remove elemt from set
     T remove(const T& e);
 
@@ -40,6 +45,54 @@ class set : public std::unordered_set<T, Hash, Pred, Alloc> {
   public: // ops
     // copy into a vec, order is unspecified: vec<int>(s) or static_cast<vec<int>>(s)
     explicit operator vec<T>() const;
+
+    // in-place union with any iterable: a += b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set& operator+=(const Iterable& iter);
+
+    // union with any iterable, returns a new set: a + b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set operator+(const Iterable& iter) const;
+
+    // in-place difference, removes every element of the iterable: a -= b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set& operator-=(const Iterable& iter);
+
+    // difference, returns a new set: a - b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set operator-(const Iterable& iter) const;
+
+    // in-place intersection: a /= b
+    set& operator/=(const set& other);
+
+    // intersection, returns a new set: a / b
+    set operator/(const set& other) const;
+
+    // in-place union, same as +=: a |= b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set& operator|=(const Iterable& iter);
+
+    // union, same as +: a | b
+    template <typename Iterable>
+        requires RangeOf<Iterable, T>
+    set operator|(const Iterable& iter) const;
+
+    // in-place intersection, same as /=: a &= b
+    set& operator&=(const set& other);
+
+    // intersection, same as /: a & b
+    set operator&(const set& other) const;
+
+    // in-place symmetric difference, keeps elements in exactly one of the sets: a ^= b
+    set& operator^=(const set& other);
+
+    // symmetric difference, returns a new set: a ^ b
+    set operator^(const set& other) const;
 };
 
 template <Printable T, typename Hash, typename Pred, typename Alloc>
