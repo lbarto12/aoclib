@@ -1,0 +1,7 @@
+*.o
+*.d
+*.a
+build/
+CMakeFiles/
+.cache/
+testing/main
