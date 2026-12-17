@@ -32,6 +32,11 @@ class dict : public std::unordered_map<K, V, Hash, KeyEqual, Alloc> {
     dict(std::initializer_list<typename base::value_type> init) : base(init) {}
 
   public: // access
+    using base::operator[];
+
+    // lookup on a const dict, throws KeyError if missing
+    const V& operator[](const K& key) const;
+
     // value for `key`, or `fallback` if missing. never inserts: d.get("a", 0)
     V get(const K& key, const V& fallback = V{}) const;
 

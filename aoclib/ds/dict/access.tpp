@@ -3,6 +3,13 @@
 namespace aoc {
 
 template <typename K, typename V, typename Hash, typename KeyEqual, typename Alloc>
+const V& dict<K, V, Hash, KeyEqual, Alloc>::operator[](const K& key) const {
+    auto it = this->find(key);
+    if (it == this->end()) throw KeyError("lookup of missing key");
+    return it->second;
+}
+
+template <typename K, typename V, typename Hash, typename KeyEqual, typename Alloc>
 V dict<K, V, Hash, KeyEqual, Alloc>::get(const K& key, const V& fallback) const {
     auto it = this->find(key);
     return it == this->end() ? fallback : it->second;
