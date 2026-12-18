@@ -90,6 +90,9 @@ class str : public std::string {
     // lowercase copy of this string
     str lower() const;
 
+    // reversed copy of this string: str("abc").reversed() == "cba"
+    str reversed() const;
+
   public: // casts
     // covert this string into character-integer representation
     // templated to control resulting int-type

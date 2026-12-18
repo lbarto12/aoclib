@@ -24,4 +24,6 @@ str str::operator()(std::optional<std::ptrdiff_t> start, std::optional<std::ptrd
                     std::ptrdiff_t step) const {
     return slice(*this, start, stop, step);
 }
+
+str str::reversed() const { return std::string(rbegin(), rend()); }
 } // namespace aoc
